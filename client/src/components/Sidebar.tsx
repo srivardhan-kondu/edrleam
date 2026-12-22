@@ -14,6 +14,7 @@ import {
   GraduationCap,
   ChevronRight,
   Settings,
+  BookOpen,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -24,6 +25,7 @@ const adminLinks = [
   { href: "/admin/trainers", label: "Trainers", icon: Users },
   { href: "/admin/assignments", label: "Assignments", icon: ClipboardList },
   { href: "/admin/financials", label: "Financials", icon: IndianRupee },
+  { href: "/admin/courses", label: "Courses", icon: BookOpen },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
