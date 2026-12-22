@@ -16,6 +16,8 @@ import collegeRoutes from "./routes/colleges.js";
 import dashboardRoutes from "./routes/dashboard.js";
 import notificationRoutes from "./routes/notifications.js";
 import invoiceRoutes from "./routes/invoices.js";
+import courseRoutes, { paypalWebhook } from "./routes/courses.js";
+import { isNeonConfigured, ensureCourseSchema } from "./neon.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -65,6 +67,16 @@ app.use((req, res, next) => {
   }
   next();
 });
+
+// ─── PayPal webhook — server-to-server (no Origin header), needs the raw body for signature
+//     verification, so it is mounted before CORS, the JSON parser and the firewall. ───
+const webhookLimiter = rateLimit({ windowMs: 60 * 1000, max: 120, standardHeaders: true, legacyHeaders: false });
+app.post(
+  "/api/courses/paypal/webhook",
+  webhookLimiter,
+  express.raw({ type: "application/json", limit: "100kb" }),
+  paypalWebhook
+);
 
 // ─── SECURITY: CORS — locked to exact domains only ───
 const defaultOrigins = [
@@ -149,6 +161,7 @@ app.use("/api/colleges", collegeRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/invoices", invoiceRoutes);
+app.use("/api/courses", courseRoutes);
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
@@ -169,4 +182,11 @@ app.use((err, req, res, _next) => {
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
+  if (isNeonConfigured()) {
+    ensureCourseSchema()
+      .then(() => console.log("Courses: Neon schema ready"))
+      .catch((err) => console.error("Courses: Neon schema setup failed:", err.message));
+  } else {
+    console.log("Courses: NEON_DATABASE_URL not set — courses module disabled");
+  }
 });

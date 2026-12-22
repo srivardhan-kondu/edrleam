@@ -71,6 +71,10 @@ export default function LoginPage() {
             Trainer?{" "}
             <Link to="/register" className="text-indigo-600 font-semibold hover:text-indigo-700">Register here</Link>
           </p>
+          <p className="text-center text-[13px] text-gray-500 mt-2">
+            Looking for a masterclass?{" "}
+            <Link to="/courses" className="text-indigo-600 font-semibold hover:text-indigo-700">Browse courses</Link>
+          </p>
         </div>
 
         <p className="text-center text-[11px] text-gray-400 mt-6">Edleam · Training Management Platform</p>

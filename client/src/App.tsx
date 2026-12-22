@@ -6,6 +6,7 @@ import TrainerLayout from "./layouts/TrainerLayout";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Courses from "./pages/Courses";
 
 import AdminDashboard from "./pages/admin/Dashboard";
 import AdminProjects from "./pages/admin/Projects";
@@ -16,6 +17,7 @@ import AdminFinancials from "./pages/admin/Financials";
 import AdminColleges from "./pages/admin/Colleges";
 import AdminCollegeDetail from "./pages/admin/CollegeDetail";
 import AdminSettings from "./pages/admin/Settings";
+import AdminCourses from "./pages/admin/Courses";
 
 import TrainerDashboard from "./pages/trainer/Dashboard";
 import TrainerColleges from "./pages/trainer/Colleges";
@@ -37,6 +39,7 @@ export default function App() {
         <Route path="/" element={<RootRedirect />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/courses" element={<Courses />} />
 
         {/* Admin Routes */}
         <Route path="/admin" element={<ProtectedRoute role="admin"><AdminLayout /></ProtectedRoute>}>
@@ -46,6 +49,7 @@ export default function App() {
           <Route path="trainers" element={<AdminTrainers />} />
           <Route path="assignments" element={<AdminAssignments />} />
           <Route path="financials" element={<AdminFinancials />} />
+          <Route path="courses" element={<AdminCourses />} />
           <Route path="colleges" element={<AdminColleges />} />
           <Route path="colleges/:name" element={<AdminCollegeDetail />} />
           <Route path="settings" element={<AdminSettings />} />
